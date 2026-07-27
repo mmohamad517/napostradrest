@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NAPO STRADA | نابو سترادا</title>
+    
+    <!-- PWA Link -->
+    <meta name="theme-color" content="#0B0B0B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NAPO STRADA">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #E5A93C;
+            --primary-glow: rgba(229, 169, 60, 0.35);
+            --accent-green: #25D366;
+            --accent-red: #ff4757;
+            --bg-main: #0B0B0B;
+            --card-bg: #161616;
+            --card-border: #242424;
+            --text-white: #FFFFFF;
+            --text-muted: #A1A1A1;
+            --radius-main: 16px;
+            --radius-btn: 50px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            padding-bottom: 90px;
+            line-height: 1.5;
+        }
+
+        .top-info-bar {
+            background: #121212;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .top-info-bar a {
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-btn);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-badge.open {
+            background: rgba(37, 211, 102, 0.12);
+            color: var(--accent-green);
+            border: 1px solid rgba(37, 211, 102, 0.25);
+        }
+
+        .status-badge.closed {
+            background: rgba(255, 71, 87, 0.12);
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 71, 87, 0.25);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+
+        .hero {
+            position: relative;
+            height: 240px;
+            background: linear-gradient(180deg, rgba(11, 11, 11, 0.4) 0%, rgba(11, 11, 11, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80&fm=webp') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px var(--primary-glow);
+            animation: fadeInGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        .hero-subtitle {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 6px;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInGlow {
+            0% { transform: scale(0.98); text-shadow: 0 0 10px rgba(229, 169, 60, 0.3); }
+            100% { transform: scale(1.02); text-shadow: 0 0 25px rgba(229, 169, 60, 0.8), 0 0 40px rgba(229, 169, 60, 0.4); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls-wrapper {
+            position: sticky;
+            top: 57px;
+            background: var(--bg-main);
+            z-index: 90;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 38px 9px 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-btn);
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: var(--radius-btn);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        .container { padding: 16px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-main);
+            overflow: hidden;
+            display: flex;
+            height: 120px;
+            cursor: pointer;
+        }
+
+        .card-img {
+            width: 110px;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .card-details {
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .card-title { font-size: 0.95rem; font-weight: 800; color: var(--text-white); }
+        .card-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price { font-size: 0.95rem; font-weight: 900; color: var(--primary); }
+
+        .add-cart-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: var(--radius-btn);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 500px;
+            background: var(--primary);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: var(--radius-btn);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(229, 169, 60, 0.4);
+            z-index: 200;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 500px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-top: 2px solid var(--primary);
+        }
+
+        .modal-img {
+            width: 100%; height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .form-group { margin-bottom: 14px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .btn-action {
+            background: var(--accent-green);
+            color: #fff;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-btn);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .site-footer {
+            margin-top: 30px;
+            padding: 20px 16px;
+            border-top: 1px solid var(--card-border);
+            background: #080808;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-dev-mini {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            margin-top: 12px;
+            border-top: 1px dashed var(--card-border);
+            font-size: 0.72rem;
+            color: #777;
+        }
+
+        .footer-dev-mini a { color: var(--text-muted); text-decoration: none; }
+
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .container { max-width: 850px; margin: 0 auto; }
+            .modal-content { border-radius: 16px; margin: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-info-bar">
+        <span><i class="fa-solid fa-location-dot"></i> الإرسال - شارع الفانات - خلف برج عمار</span>
+        <div>
+            <a href="tel:0594995783"><i class="fa-solid fa-phone"></i> اتصال</a> | 
+            <a href="https://maps.google.com/?q=Ramallah" target="_blank"><i class="fa-solid fa-map-location-dot"></i> الخريطة</a>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="brand-logo">
+            <i class="fa-solid fa-pizza-slice"></i> NAPO STRADA
+        </div>
+        <div class="status-badge" id="statusBadge">
+            <span class="status-dot"></span>
+            <span id="statusText">جاري التحقق...</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">NAPO STRADA</h1>
+        <p class="hero-subtitle">بيتزا نابولية فاخرة وساندويشات إيطالية مميزة</p>
+    </section>
+
+    <div class="controls-wrapper">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن وجبة، بيتزا، أو ساندويش..." oninput="handleSearch()">
+        </div>
+        <div class="categories" id="categoriesContainer">
+            <button class="cat-btn active" onclick="filterCategory('all', this)">الكل</button>
+            <button class="cat-btn" onclick="filterCategory('napo', this)">ساندويشات NAPO</button>
+            <button class="cat-btn" onclick="filterCategory('pizza', this)">بيتزا نابولي</button>
+            <button class="cat-btn" onclick="filterCategory('pastries', this)">معجنات ومناقيش</button>
+            <button class="cat-btn" onclick="filterCategory('mains', this)">أطباق ورول</button>
+            <button class="cat-btn" onclick="filterCategory('sweets', this)">المشروبات والحلويات</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="menu-grid" id="menuGrid"></div>
+    </div>
+
+    <div class="cart-bar" id="cartBar" style="display: none;" onclick="openCartModal()">
+        <div><i class="fa-solid fa-cart-shopping"></i> السلة (<span id="cartCount">0</span>)</div>
+        <div>عرض السلة: <span id="cartTotal">0</span> ₪</div>
+    </div>
+
+    <div class="modal" id="customModal" onclick="closeModal('customModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img id="customImg" class="modal-img" src="" alt="">
+            <h3 id="customTitle" style="color: var(--primary); margin-bottom: 6px;"></h3>
+            <p id="customDesc" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;"></p>
+
+            <div class="form-group" id="sizeGroup">
+                <label>اختر الحجم:</label>
+                <select id="customSize" onchange="updateCustomPrice()">
+                    <option value="0" data-name="عادي">عادي (السعر الأصلي)</option>
+                    <option value="5" data-name="كبير (+5 ₪)">كبير (+5 ₪)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات إضافية:</label>
+                <input type="text" id="customNotes" placeholder="مثال: بدون بصل، سبايسي، جبنة زيادة...">
+            </div>
+
+            <button class="btn-action" style="background: var(--primary); color: #000;" onclick="confirmAddToCart()">
+                إضافة للسلة (<span id="customPrice">0</span> ₪)
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal" onclick="closeModal('cartModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 style="color: var(--primary); margin-bottom: 12px;"><i class="fa-solid fa-basket-shopping"></i> سلة الطلبات (استلام من الفرن)</h3>
+            <div id="cartItemsList" style="margin-bottom: 15px; max-height: 250px; overflow-y: auto;"></div>
+            <div style="font-size: 1.1rem; font-weight: 900; margin: 15px 0; color: var(--primary); text-align: left;">
+                المجموع النهائي: <span id="finalCartTotal">0</span> ₪
+            </div>
+            <button class="btn-action" onclick="sendOrderToWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> إرسال الطلب منظم عبر الواتساب
+            </button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div>
+            <h4 style="color: var(--primary); font-size: 0.9rem; margin-bottom: 6px;">مطعم نابو سترادا (NAPO STRADA)</h4>
+            <p><i class="fa-solid fa-clock"></i> يومياً: 8:00 صباحاً - 1:00 بعد منتصف الليل</p>
+            <p><i class="fa-solid fa-clock"></i> الجمعة والسبت: 3:00 عصراً - 1:00 بعد منتصف الليل</p>
+            <p><i class="fa-solid fa-map-pin"></i> الإرسال - شارع الفانات - خلف برج عمار</p>
+        </div>
+
+        <div class="footer-dev-mini">
+            <div>تطوير الموقع: <strong>محمد الكركي</strong></div>
+            <div>
+                <a href="mailto:mmohamad517@gmail.com">mmohamad517@gmail.com</a> | 
+                <span dir="ltr">+972532735285</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const restaurantPhone = "970594995783";
+
+        const menuItems = [
+            { id: 1, category: 'pastries', name: 'زيت وزعتر', price: 8, desc: 'زعتر أوريجانو بلدي مع زيت زيتون صافي', img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 2, category: 'pastries', name: 'جبنة بيضاء', price: 10, desc: 'جبنة بيضاء بلدية ذائبة على العجين الطازج', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 3, category: 'pastries', name: 'جبنة مع زعتر ورق', price: 11, desc: 'خلطة الجبنة البيضاء مع أوراق الزعتر الأخضر', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 5, category: 'napo', name: 'لبنة (عادي / حار)', price: 10, desc: 'بصل أخضر، زيتون، بندورة، مخلل، روكا', img: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 6, category: 'napo', name: 'بطاطا', price: 10, desc: 'كاتشاب، مايونيز مع البطاطا المقرمشة', img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 7, category: 'napo', name: 'نابو لبنة', price: 13, desc: 'جوز، زعتر، زيتون، شيري، نعنع، روكا، بلسمك صوص', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 10, category: 'napo', name: 'نقانق جامبو', price: 14, desc: 'لبنة، بندورة، مخلل، كاتشاب، خردل', img: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 12, category: 'napo', name: 'روست بيف وحبش وبيستو', price: 15, desc: 'ريحان، بندورة، ذرة، زيتون', img: 'https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 17, category: 'pizza', name: 'مارينارا', price: 15, desc: 'صوص بيتزا، شيري وثوم مشوي، نعنع، ريحان', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: true },
+            { id: 18, category: 'pizza', name: 'نابو مارجريتا', price: 18, desc: 'صوص بيتزا، موتزاريللا، ورق ريحان، بارميزان', img: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: true },
+            { id: 19, category: 'pizza', name: 'بيبروني', price: 20, desc: 'صوص بيتزا، ببروني، جبنة موتزاريللا', img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: true },
+            { id: 20, category: 'pizza', name: 'باربيكو دجاج', price: 22, desc: 'باربيكو صوص، ماشروم، موتزاريللا', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: true },
+            { id: 23, category: 'mains', name: 'سيزر (ساندويش)', price: 23, desc: 'صدر دجاج مشوي، صوص سيزر، بارميزان، خس', img: 'https://images.unsplash.com/photo-1512152272829-e3139592d56f?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 24, category: 'mains', name: 'كريسبي', price: 24, desc: 'جبنة مكس، صوص رانتش، دجاج مقرمش', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 37, category: 'sweets', name: 'شوكلاتة نوتيلا', price: 14, desc: 'ساندويش شوكلاتة نوتيلا دافئة', img: 'https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false },
+            { id: 40, category: 'sweets', name: 'عصير بارد', price: 2, desc: 'عصير منعش منوع', img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=600&q=80&fm=webp', hasSize: false }
+        ];
+
+        let cart = [];
+        let currentItemForCustom = null;
+
+        function checkWorkingStatus() {
+            const now = new Date();
+            const day = now.getDay(); 
+            const hour = now.getHours();
+
+            let isOpen = (day === 5 || day === 6) ? (hour >= 15 || hour < 1) : (hour >= 8 || hour < 1);
+
+            const badge = document.getElementById('statusBadge');
+            const text = document.getElementById('statusText');
+
+            if (isOpen) {
+                badge.className = 'status-badge open';
+                text.innerText = 'مفتوح الآن';
+            } else {
+                badge.className = 'status-badge closed';
+                text.innerText = 'مغلق حالياً';
+            }
+        }
+
+        function renderMenu(items) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = items.map(item => `
+                <div class="card" onclick="openCustomModal(${item.id})">
+                    <img src="${item.img}" class="card-img" alt="${item.name}" loading="lazy">
+                    <div class="card-details">
+                        <div>
+                            <div class="card-title">${item.name}</div>
+                            <div class="card-desc">${item.desc}</div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">${item.price} ₪</span>
+                            <button class="add-cart-btn" onclick="event.stopPropagation(); openCustomModal(${item.id})">
+                                <i class="fa-solid fa-plus"></i> إضافة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = menuItems.filter(item => 
+                item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query)
+            );
+            renderMenu(filtered);
+        }
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (cat === 'all') renderMenu(menuItems);
+            else renderMenu(menuItems.filter(i => i.category === cat));
+        }
+
+        function openCustomModal(id) {
+            currentItemForCustom = menuItems.find(i => i.id === id);
+            if (!currentItemForCustom) return;
+
+            document.getElementById('customImg').src = currentItemForCustom.img;
+            document.getElementById('customTitle').innerText = currentItemForCustom.name;
+            document.getElementById('customDesc').innerText = currentItemForCustom.desc;
+            document.getElementById('customNotes').value = '';
+
+            const sizeGroup = document.getElementById('sizeGroup');
+            if (currentItemForCustom.hasSize) {
+                sizeGroup.style.display = 'block';
+                document.getElementById('customSize').value = "0";
+            } else {
+                sizeGroup.style.display = 'none';
+            }
+
+            updateCustomPrice();
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function updateCustomPrice() {
+            if (!currentItemForCustom) return;
+            const extraSize = currentItemForCustom.hasSize ? parseInt(document.getElementById('customSize').value) : 0;
+            document.getElementById('customPrice').innerText = currentItemForCustom.price + extraSize;
+        }
+
+        function confirmAddToCart() {
+            const sizeSelect = document.getElementById('customSize');
+            const sizeText = currentItemForCustom.hasSize ? sizeSelect.options[sizeSelect.selectedIndex].getAttribute('data-name') : 'عادي';
+            const extraPrice = currentItemForCustom.hasSize ? parseInt(sizeSelect.value) : 0;
+            const notes = document.getElementById('customNotes').value.trim();
+
+            cart.push({
+                id: Date.now(),
+                name: currentItemForCustom.name,
+                finalPrice: currentItemForCustom.price + extraPrice,
+                sizeText: sizeText,
+                notes: notes
+            });
+
+            updateCartUI();
+            closeModal('customModal');
+        }
+
+        function updateCartUI() {
+            const cartBar = document.getElementById('cartBar');
+            if (cart.length > 0) {
+                cartBar.style.display = 'flex';
+                document.getElementById('cartCount').innerText = cart.length;
+                document.getElementById('cartTotal').innerText = cart.reduce((sum, item) => sum + item.finalPrice, 0);
+            } else {
+                cartBar.style.display = 'none';
+            }
+        }
+
+        function openCartModal() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = cart.map((item, idx) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #000; padding: 8px 12px; margin-bottom: 6px; border-radius: 8px;">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.85rem;">${item.name} (${item.sizeText})</div>
+                        ${item.notes ? `<div style="font-size: 0.72rem; color: var(--primary);">ملاحظة: ${item.notes}</div>` : ''}
+                        <div style="font-size: 0.8rem; color: var(--accent-green);">${item.finalPrice} ₪</div>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" style="background: none; border: none; color: var(--accent-red); cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+
+            document.getElementById('finalCartTotal').innerText = cart.reduce((sum, item) => sum + item.finalPrice, 0);
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            if (cart.length === 0) closeModal('cartModal');
+            else openCartModal();
+        }
+
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            let text = `السلام عليكم ورحمة الله وبركاته 🍕\n\n`;
+            text += `*طلب جديد من موقع NAPO STRADA (استلام من المطعم):*\n`;
+            text += `----------------------------------\n`;
+
+            cart.forEach((item, index) => {
+                text += `• *${item.name}*\n`;
+                text += `   - الحجم: ${item.sizeText}\n`;
+                if (item.notes) {
+                    text += `   - الملاحظات: ${item.notes}\n`;
+                }
+                text += `   - السعر: ${item.finalPrice} ₪\n\n`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + item.finalPrice, 0);
+
+            text += `----------------------------------\n`;
+            text += `• *المجموع الإجمالي:* ${total} ₪\n`;
+            text += `----------------------------------\n`;
+            text += `يرجى تأكيد الطلب وتحديد الوقت المتوقع للاستلام. شكراً لكم!`;
+
+            window.open(`https://wa.me/${restaurantPhone}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // تسجيل Service Worker لتحويل الموقع لـ PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkWorkingStatus();
+            renderMenu(menuItems);
+        });
+    </script>
+</body>
+</html>
